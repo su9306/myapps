@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>極光粒子幸運抽籤</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        /* 讓 Canvas 固定在背景，不影響按鈕點擊 */
+        #canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 min-h-screen flex flex-col justify-between text-slate-100 relative overflow-hidden">
+
+    <canvas id="canvas"></canvas>
+
+    <nav class="bg-slate-900/80 backdrop-blur-md shadow-lg border-b border-slate-800 py-4 px-6 flex justify-between items-center z-20">
+        <a href="../index.html" class="text-sm font-medium text-cyan-400 hover:text-cyan-300 flex items-center gap-1">
+            ⬅️ 返回應用總覽
+        </a>
+        <span class="text-xs bg-cyan-950 text-cyan-400 font-semibold px-2.5 py-1 rounded-full border border-cyan-800">App 2: 互動遊戲</span>
+    </nav>
+
+    <main class="flex-grow flex items-center justify-center px-4 py-10 relative z-20">
+        <div class="bg-slate-900/90 backdrop-blur-lg rounded-3xl shadow-2xl border border-slate-800 p-8 max-w-md w-full text-center">
+            <h2 class="text-2xl font-extrabold text-cyan-400 mb-2 flex justify-center items-center gap-2">
+                ✨ 極光粒子幸運抽籤
+            </h2>
+            <p class="text-slate-400 text-xs mb-6">輸入你想抽籤的選項（用逗號或換行隔開）</p>
+
+            <div class="space-y-4 text-left">
+                <div>
+                    <textarea id="optionsInput" rows="4" 
+                              class="w-full px-4 py-3 bg-slate-950 rounded-xl border border-slate-700 focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none transition text-sm text-slate-200 resize-none"
+                              placeholder="例如：&#10;吃火鍋&#10;吃燒肉&#10;吃麥當勞&#10;喝珍奶"></textarea>
+                </div>
+                
+                <button id="drawBtn" 
+                        class="w-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white font-bold py-3.5 px-4 rounded-xl shadow-lg shadow-cyan-500/20 transition duration-200 text-lg cursor-pointer">
+                    🔮 開始瘋狂抽籤！
+                </button>
+            </div>
+
+            <div id="resultModal" class="mt-8 p-6 bg-slate-950/80 border border-cyan-500/30 rounded-2xl hidden transition-all duration-500 scale-95 opacity-0">
+                <p class="text-xs text-cyan-400 uppercase tracking-widest font-bold">🎉 最終命定結果 🎉</p>
+                <h3 id="resultValue" class="text-3xl font-black text-white my-3 tracking-wide drop-shadow-[0_0_12px_rgba(34,211,238,0.4)]">
+                    等待結果
+                </h3>
+                <p class="text-xs text-slate-400">這就是命中注定的選擇，不准賴皮喔！</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="text-center py-4 text-slate-600 text-xs border-t border-slate-900 z-20">
+        &copy; 2026 智慧化網頁程式期末作業 - 特效加分版
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
